@@ -6,14 +6,14 @@ import hashlib
 
 # DocumentDB connection with proper TLS configuration
 clientSource = pymongo.MongoClient(
-    "mongodb://gpi:gpi_abcd1234!@gpi-docdb.cluster-c42snm7nf47l.us-east-1.docdb.amazonaws.com:27017/?directConnection=true&retryWrites=false",
+    "mongodb://whos:who@my-docdb.cluster-xyz.us-east-1.docdb.amazonaws.com:27017/?replicaSet=rs0&readPreference=primary&retryWrites=false",
     tls=True,
-    tlsCAFile="/home/ec2-user/workspace/DocDB/global-bundle.pem",
+    tlsCAFile="/PATH/TO/global-bundle.pem",
     tlsAllowInvalidHostnames=False
 )
 
 # MongoDB Atlas connection
-clientTarget = pymongo.MongoClient("mongodb+srv://gpi:GPi_abcd1234!@samquote7-pl-0.baelt.mongodb.net/?retryWrites=true&w=majority")
+clientTarget = pymongo.MongoClient("mongodb+srv://whos:who@abcdef.ghijkl.mongodb.net/?retryWrites=true&w=majority")
 
 dbInput = "samquote"
 colInput = [ "quotes", "tasks"]
